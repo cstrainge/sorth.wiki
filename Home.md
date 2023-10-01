@@ -61,3 +61,4 @@ Please visit the following pages for more details about the language.
    * [Extended I/O Words](07-Extended-IO-Words)
    * [Extended Terminal Words](08-Extended-Terminal-Words)
    * [User Words](09-User-Words)
+   * [Immediate Words and Code Generation](10-Immediate-Words-and-Code-Generation)
