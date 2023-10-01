@@ -52,7 +52,7 @@ sorth path\to\my\script.f
 
 Please visit the following pages for more details about the language.
 
-   * Values and the Stack
+   * [Values and the Stack](values-stack)
    * Data Objects
    * Variables and Constants
    * Conditionals, Loops, and Case Statements
