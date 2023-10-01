@@ -52,13 +52,13 @@ sorth path\to\my\script.f
 
 Please visit the following pages for more details about the language.
 
-   * [The Stack, Values, and the Terminal](01-Stack-Values-and-the-Terminal)
-   * [Data Objects](02-Data-Objects)
-   * [Variables and Constants](03-Variables-and-Constants)
-   * [Conditionals, Loops, and Case Statements](04-Conditionals-Loops-and-Case-Statements)
-   * [Exception Handling](05-Exception-Handling)
-   * [Defining your Own Words](06-Defining-your-Own-Words)
-   * [Extended I/O Words](07-Extended-IO-Words)
-   * [Extended Terminal Words](08-Extended-Terminal-Words)
-   * [User Words](09-User-Words)
-   * [Immediate Words and Code Generation](10-Immediate-Words-and-Code-Generation)
+* [The Stack, Values, and the Terminal](Language-01-Stack-Values-and-the-Terminal)
+* [Data Objects](Language-02-Data-Objects)
+* [Variables and Constants](Language-03-Variables-and-Constants)
+* [Conditionals, Loops, and Case Statements](Language-04-Conditionals-Loops-and-Case-Statements)
+* [Exception Handling](Language-05-Exception-Handling)
+* [Defining your Own Words](Language-06-Defining-your-Own-Words)
+* [Extended I/O Words](Language-07-Extended-IO-Words)
+* [Extended Terminal Words](Language-08-Extended-Terminal-Words)
+* [User Words](Language-09-User-Words)
+* [Immediate Words and Code Generation](Language-10-Immediate-Words-and-Code-Generation)
