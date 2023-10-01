@@ -52,9 +52,12 @@ sorth path\to\my\script.f
 
 Please visit the following pages for more details about the language.
 
-   * [Values and the Stack](values-stack)
+   * [The Stack, Values, and the Terminal](stack-values-and-terminal)
    * Data Objects
    * Variables and Constants
    * Conditionals, Loops, and Case Statements
    * Exception Handling
    * Defining your Own Words
+   * Extended I/O Words
+   * Extended Terminal Words
+   * User Words
