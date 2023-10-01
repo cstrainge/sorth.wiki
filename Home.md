@@ -47,6 +47,16 @@ You can also run the interpreter with a pre-written script by passing the path t
 ```
 sorth path\to\my\script.f
 ```
+If you are on a Unix system you can make the script itself executable like other scripting languages.   First make sure the executable `sorth` is in your path.
+
+Then add the following to the top of your script:
+```
+#!/usr/bin/env sorth
+```
+Now, normally # is not a comment character in the language.  Right now, only brackets separated by spaces are proper comments, ` ( ) `.  However `#!/usr/bin/env` and `sorth` are defined as words in the standard library that do not do anything.  This approach allows the language to have it's won comments without having to special case this in the interpreter.
+
+If you are on Windows you can add `*.f` to the Windows `PATHEXT` environment variable.  (This allows you to run the script without typing the .f at the command line.)  Then you need to register the interpreter in the Windows registry under: `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\`
+
 
 ## Language Details
 
