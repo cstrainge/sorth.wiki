@@ -1,1 +1,60 @@
-Welcome to the Strange Forth wiki!
+
+# Welcome to the Strange Forth wiki!
+
+
+## What is Strange Forth?
+
+Strange Forth is an implementation of Forth, as a scripting language.  So, unlike a lot of Forths we don't compile to assembly language but an interpreted byte-code.  One side goal is to add a JIT engine at some point, but for now at least, everything is interpreted.
+
+This implementation was inspired by the article [Forth: The programming language that writes itself](http://ratfactor.com/forth/the_programming_language_that_writes_itself.html).  In particular the simplicity of the Forth language and it's powerful extensibility.
+
+To illustrate this point, large portions of the language implementation are implemented in the standard library, [std.f](https://github.com/cstrainge/sorth/blob/main/std.f).  Typically built in constructs like if, case, or loops are all implemented as forth words.
+
+So, one of the goals of the project was to take Forth and make it interoperable with modern systems.  To help towards this goal, the language server for this project itself is written in Strange Forth.
+
+This project is still in it's early stages, there is a roadmap on the main page that will outline further goals for this project.
+
+
+## How to get started?
+
+Start off by cloning the [main repo](https://github.com/cstrainge/sorth).
+
+```
+git clone git@github.com:cstrainge/sorth.git
+```
+
+You can use the `Makefile` to build the interpreter by running:
+
+```
+make default
+```
+In the project's root directory.  This will generate the interpreter and copy the standard library into the `./build` directory.
+
+To jump into the sorth repl either add the `build` directory into the path or run:
+```
+./build/sorth
+```
+Once running in the repl you should get the standard welcome text:
+```
+Strange Forth REPL.
+
+Enter quit, q, or exit to quit the REPL.
+
+
+>>
+```
+You can also run the interpreter with a pre-written script by passing the path to the script on the command line:
+```
+sorth path\to\my\script.f
+```
+
+## Language Details
+
+Please visit the following pages for more details about the language.
+
+   * Values and the Stack
+   * Data Objects
+   * Variables and Constants
+   * Conditionals, Loops, and Case Statements
+   * Exception Handling
+   * Defining your Own Words
