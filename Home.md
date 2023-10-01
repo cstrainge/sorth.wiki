@@ -52,8 +52,8 @@ sorth path\to\my\script.f
 
 Please visit the following pages for more details about the language.
 
-   * [The Stack, Values, and the Terminal](stack-values-and-terminal)
-   * Data Objects
+   * [The Stack, Values, and the Terminal](Stack-Values-and-the-Terminal)
+   * [Data Objects](Data-Objects)
    * Variables and Constants
    * Conditionals, Loops, and Case Statements
    * Exception Handling
