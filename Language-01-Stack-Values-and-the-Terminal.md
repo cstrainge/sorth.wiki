@@ -137,7 +137,7 @@ The word `.sp` takes the value 4 from the top of the stack and prints 4 spaces. 
 
 ## Words are the key
 
-In Strange Forth everything is a literal that gets pushed onto the stack or a word that somehow manipulates the stack to achieve it's desired functionality.
+In Strange Forth everything is a literal that gets pushed onto the stack or a word that can manipulates the stack to achieve it's desired functionality.  Some words exist only for their side-effects.  That is they may change the interpreter state without touching the stack.
 
 
 ### Stack words
@@ -155,21 +155,29 @@ There are a handful of words that exist only to modify the stack.
 
 #### Examples
 
-##### `dup`
+##### `dup` -- Take the top value and duplicate it and push both back onto the stack.
 ```
->> 1 dup .s
+>> 1 .s
+1
+ok
+
+>> dup .s
 1
 1
 ok
 ```
 
-##### `drop`
+##### `drop` -- Discard the top value from the stack.
 ```
->> 1 drop .s
+>> 1 .s
+1
+ok
+
+>> drop .s
 ok
 ```
 
-##### `swap`
+##### `swap` -- Take the top two values from the stack, swap them and push them back.
 ```
 >> 1 2 .s
 2
@@ -182,7 +190,7 @@ ok
 ok
 ```
 
-##### `over`
+##### `over` -- Take the top two values and push the second over and under the first.
 ```
 >> 1 2 .s
 2
@@ -196,7 +204,7 @@ ok
 ok
 ```
 
-##### `rot`
+##### `rot` -- Rotate the top 3 values on the stack.
 ```
 >> 1 2 3 .s
 3
