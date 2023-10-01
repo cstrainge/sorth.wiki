@@ -54,10 +54,13 @@ Please visit the following pages for more details about the language.
 
    * [The Stack, Values, and the Terminal](language/01-Stack-Values-and-the-Terminal)
    * [Data Objects](language/02-Data-Objects)
-   * [Variables and Constants](language/03-Variables-and-Constants)
+   * [Variables and Constants](language/03-Variables-and-Constants.md)
    * Conditionals, Loops, and Case Statements
    * Exception Handling
    * Defining your Own Words
    * Extended I/O Words
    * Extended Terminal Words
    * User Words
+
+
+https://github.com/cstrainge/sorth/wiki/language/01-Stack-Values-and-the-Terminal
