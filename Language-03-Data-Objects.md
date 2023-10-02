@@ -363,14 +363,14 @@ ok
 | `buffer.i16!!`      | Write a 16-bit integer value to the buffer variable.         |
 | `buffer.i32!!`      | Write a 32-bit integer value to the buffer variable.         |
 | `buffer.i64!!`      | Write a 64-bit integer value to the buffer variable.         |
-| `buffer.i8@@`       | Read an signed 8-bit value from the buffer variable.         |
+| `buffer.i8@@`       | Read a signed 8-bit value from the buffer variable.          |
 | `buffer.i16@@`      | Read a signed 16-bit value from the buffer variable.         |
 | `buffer.i32@@`      | Read a signed 32-bit value from the buffer variable.         |
 | `buffer.i64@@`      | Read a signed 64-bit value from the buffer variable.         |
 | `buffer.u8@@`       | Read an unsigned 8-bit value from the buffer variable.       |
-| `buffer.u16@@`      | Read a unsigned 16-bit value from the buffer variable.       |
-| `buffer.u32@@`      | Read a unsigned 32-bit value from the buffer variable.       |
-| `buffer.u64@@`      | Read a unsigned 64-bit value from the buffer variable.       |
+| `buffer.u16@@`      | Read an unsigned 16-bit value from the buffer variable.      |
+| `buffer.u32@@`      | Read an unsigned 32-bit value from the buffer variable.      |
+| `buffer.u64@@`      | Read an unsigned 64-bit value from the buffer variable.      |
 | `buffer.f32!!`      | Write a 32-bit floating point value to the buffer variable.  |
 | `buffer.f64!!`      | Write a 64-bit floating point value to the buffer variable.  |
 | `buffer.f32@@`      | Read a 32-bit floating point value from the buffer variable. |
