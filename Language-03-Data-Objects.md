@@ -72,7 +72,7 @@ ok
 >>
 ```
 
-Instead of filling in an array one entry at a time, you can also define the whole array upfront.
+Instead of filling in an array one entry at a time, you can also define the whole array upfront.  Notice in this example the spacing used.  Spaces are required before and after the brackets `[ ]` and the commas ` , ` otherwise the syntax element is not recognized by the interpreter.
 
 ```
 >> [ 1024 , 2048 , 4096 ] my_array !
@@ -108,6 +108,85 @@ ok
 
 
 ## Hash-Tables
+
+Hash tables allow you to associate keys with values.  The overall syntax structure is very similar to that of arrays except instead of a numeric index you can use any value type as a key.
+
+Creating a hash table you do not need to specify the initial size.  The initial size is always 0.
+
+```
+>> {}.new variable! my_hash
+ok
+
+>>
+```
+
+With this hash table we can add some values.
+
+```
+>> "world" my_hash { "hello" }!!
+ok
+
+>> "bar" my_hash { "foo" }!!
+ok
+
+>>
+```
+
+We can also query the table and read values back out of it.
+
+```
+>> my_hash { "hello" }@@ .cr
+world
+ok
+
+>>
+```
+
+Like with arrays you can also print out the entire hash table.
+
+```
+>> my_hash @ .cr
+{
+    hello -> world
+    foo -> bar
+}
+ok
+
+>>
+```
+
+The expression before the `->` is the key.  The expression after is the value.
+
+Structures can also be constructed one shot just like with the array syntax.  So, to recreate the previous hash table you use the `->` operator to separate key from value and you also use space separated commas to keep the entries distinct from each other.
+
+```
+>> { "Hello" -> "world" , "foo" -> "bar" } variable! my_hash
+ok
+
+>> my_hash @ .cr
+{
+    hello -> world
+    foo -> bar
+}
+ok
+
+>>
+```
+
+### Hash table words
+
+| Word                   | Description                                      |
+|------------------------|--------------------------------------------------|
+| `{}.new`               | Create a new and empty hash table.               |
+| `{}?`                  | Is a kew in the hash table?                      |
+| `{}??`                 | Is a key in the hash table variable?             |
+| `{}.+`                 | Append a hash table into another one.            |
+| `word {}.iterate`      | Call a word for every entry in the hash table.  Value and key is pushed for each entry. |
+| `table { key }@`       | Read a value from the given hash table.          |
+| `variable { key }@@`   | Read a value from the hash table variable.       |
+| `table { key }!`       | Write a value to the the hash table.             |
+| `variable { key }!!`   | Write a value to the hash table varaible.        |
+
 
 ## Structures
 
