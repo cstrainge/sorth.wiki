@@ -185,7 +185,7 @@ ok
 | `table { key }@`       | Read a value from the given hash table.          |
 | `variable { key }@@`   | Read a value from the hash table variable.       |
 | `table { key }!`       | Write a value to the the hash table.             |
-| `variable { key }!!`   | Write a value to the hash table varaible.        |
+| `variable { key }!!`   | Write a value to the hash table variable.        |
 
 
 ## Structures
