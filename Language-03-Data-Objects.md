@@ -91,20 +91,20 @@ ok
 
 ### Array words
 
-| Word          | Description                                      |
-|---------------|--------------------------------------------------|
-| `[].new`      | Create a new array of n elements.                |
-| `[].size@`    | Get the current size of an array.                |
-| `[].size!`    | Grow or shrink the array to a new size.          |
-| `[].size@@`   | Get the current size of an array variable.       |
-| `[].size!!`   | Grow or shrink the array variable to a new size. |
-| `[].size++!`  | Grow the array by one item.                      |
-| `[].size++!!` | Grow the array by one item.                      |
-| `[].+`        | Append a second array onto the end of the first. |
-| `[ index ]@`  | Read from an array at index position.            |
-| `[ index ]@@` | Read from an array variable at index position.   |
-| `[ index ]!`  | Write to an array at index position.             |
-| `[ index ]!!` | Write to an array variable at index postion.     |
+| Word                   | Description                                      |
+|------------------------|--------------------------------------------------|
+| `[].new`               | Create a new array of n elements.                |
+| `[].size@`             | Get the current size of an array.                |
+| `[].size!`             | Grow or shrink the array to a new size.          |
+| `[].size@@`            | Get the current size of an array variable.       |
+| `[].size!!`            | Grow or shrink the array variable to a new size. |
+| `[].size++!`           | Grow the array by one item.                      |
+| `[].size++!!`          | Grow the array by one item.                      |
+| `[].+`                 | Append a second array onto the end of the first. |
+| `array [ index ]@`     | Read from an array at index position.            |
+| `variable [ index ]@@` | Read from an array variable at index position.   |
+| `array [ index ]!`     | Write to an array at index position.             |
+| `variable [ index ]!!` | Write to an array variable at index postion.     |
 
 
 ## Hash-Tables
