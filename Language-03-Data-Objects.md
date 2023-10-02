@@ -1,8 +1,111 @@
+
 # Data Objects
+
+All of the data objects are treated slightly differently the the previously mentioned data types.
+
 
 ## Beyond Strings and Numbers
 
+When you use a boolean, string, or number type.  It's value is copied when pushed onto the stack.  It's copied when it is popped off and written to a variable.  Most operations with these values involve a copy at some point.
+
+The other supported data types are a bit different.  When you create an instance of one of these you are actually creating a reference to an object in memory.  It is the reference that is copied around instead of the data object itself.  The references are counted, so if a data object is refereed in multiple places, both references point to the same object.  So, if you change a data object in one place it is updated in both.
+
+In fact, the data object is not freed until all references to the object are lost.
+
+
 ## Arrays
+
+Starting with arrays.  An array is a simple list of values.  Each slot of the array can refer to an entirely different data type.  Let's start by creating an array that has 3 slots and is stored in the variable `my_array`
+
+```
+>> 3 [].new variable! my_array
+ok
+
+>>
+```
+
+Now lets we read the first value out of the array as it is now.
+
+```
+>> my_array @ [ 0 ]@ .cr
+0
+ok
+
+>>
+```
+
+Notice how we used `[ ]@` syntax to pass the index and ask for a read?  Also notice how we had to do a variable read to get the array itself onto the stack before it could be accessed.
+
+There is a simpler syntax to make this kind of variable access easier. `[ ]@@`.  The double `@@` indicates read from a variable and then read from the array.  So the previous example could have been written as:
+
+```
+>> my_array [ 0 ]@@ .cr
+0
+ok
+
+>>
+```
+
+Choosing between `[ ]@` and `[ ]@@` is a matter of taste and circumstance.  If through the effects of other words in your statement you know that an array will be left on the top of the stack without a variable access then you definitely need to use `[ ]@`.
+
+
+Writes are similar, and they involve `[ ]!`, and `[ ]!!` much like read.  Given that, let's write `2048` to the second slot.
+
+```
+>> 2048 my_array [ 1 ]!!
+ok
+
+>> my_array [ 1 ]@@
+2048
+ok
+
+>>
+```
+
+You can also display the whole array at once:
+
+```
+>> my_array @ .cr
+[ 0 , 2048 , 0 ]
+ok
+
+>>
+```
+
+Instead of filling in an array one entry at a time, you can also define the whole array upfront.
+
+```
+>> [ 1024 , 2048 , 4096 ] my_array !
+ok
+
+>> my_array @ .cr
+[ 1024 , 2048 , 4096 ]
+ok
+
+>> my_array [ 2 ]@@ .cr
+4096
+ok
+
+>>
+```
+
+### Array words
+
+| Word          | Description                                      |
+|---------------|--------------------------------------------------|
+| `[].new`      | Create a new array of n elements.                |
+| `[].size@`    | Get the current size of an array.                |
+| `[].size!`    | Grow or shrink the array to a new size.          |
+| `[].size@@`   | Get the current size of an array variable.       |
+| `[].size!!`   | Grow or shrink the array variable to a new size. |
+| `[].size++!`  | Grow the array by one item.                      |
+| `[].size++!!` | Grow the array by one item.                      |
+| `[].+`        | Append a second array onto the end of the first. |
+| `[ index ]@`  | Read from an array at index position.            |
+| `[ index ]@@` | Read from an array variable at index position.   |
+| `[ index ]!`  | Write to an array at index position.             |
+| `[ index ]!!` | Write to an array variable at index postion.     |
+
 
 ## Hash-Tables
 
