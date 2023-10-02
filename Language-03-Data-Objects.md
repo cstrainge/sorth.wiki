@@ -269,3 +269,109 @@ ok
 
 
 ## Byte-Buffers
+
+Byte buffers are a bit different than the other data structures.  They exist to facilitate reading and writing byte accurate data structures, either through some form of IPC/networking or binary data file.
+
+As such, you create them with a specific size in mind and read and write values of various bit/bite sizes to them.  In the end you writ4 or transmit the entire buffer as a block of bytes.  The buffer maintains a read/write pointer, so values are automatically written sequentially.
+
+To create a new buffer you specify the size and a buffer of that many bytes will be created.
+
+```
+>> 20 buffer.new variable! my_buffer
+ok
+
+>> my_buffer @ .cr
+          00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f
+00000000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000010  00 00 00 00                                      ....
+ok
+
+>>
+```
+
+Once created you can use the buffer with the standard read and write operations.  (Discussed further in the I/O chapter.)  Values can also be written or read from the buffer itself.  For example, here we take a 16-bit unsigned value, write it to the buffer and read it back out again.
+
+```
+>> 65535 my_buffer buffer.i16!!
+ok
+
+>> 0 my_buffer @ buffer.position!
+ok
+
+>> my_buffer buffer.u16@@ .cr
+65535
+ok
+
+>> my_buffer @ .cr
+          00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f
+00000000  ff ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000010  00 00 00 00                                      ....
+ok
+
+>>
+```
+
+In this example we used `buffer.i16!!` to write our value and `buffer.u16@@` to read the value back.  This is because the writes only exist in `i` versions.  `u` versions are not needed because the write is a truncating operation and the signed reads will perform a proper sign extension when converting to the language's native numeric data types.
+
+The line `0 my_buffer @ buffer.position!` moves the read/write pointer back to the beginning of the buffer so that we can read back the value we originally wrote.  Otherwise the w/r pointer would be sitting at the position just after the first value when we attempted to read and we would only get a 0 value.
+
+Strings can be written to the buffer as well.  But in these cases you specify the number of bytes the string may occupy within the buffer.  If the string is longer than that byte size on write it is padded with 0s.  If the string is larger, then it is truncated to the number of bytes.  A trailing 0 is not written in that case.  If a trailing 0 is needed then it is advised to manually write a 0 u8 value at the end of the string section being written.
+
+So, to write a string to our buffer:
+
+```
+>> "Hello world." my_buffer @ 14 buffer.string!
+ok
+
+>> my_buffer @ .cr
+          00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f
+00000000  ff ff 48 65 6c 6c 6f 20 77 6f 72 6c 64 2e 00 00  ..Hello world...
+00000010  00 00 00 00                                      ....
+ok
+
+>>
+```
+
+As you can see, our string was written in the position we left the r/w pointer at.  Just after our last read.  If we readjust and read our string back we should get back what we wrote.
+
+```
+>> 2 my_buffer @ buffer.position!
+ok
+
+>> my_buffer @ 14 buffer.string@ .cr
+Hello world.
+ok
+
+>>
+```
+
+
+### Buffer words
+
+| Word                | Description                                                  |
+|---------------------|--------------------------------------------------------------|
+| `buffer.new`        | Create a new byte buffer with a specified size.              |
+| `buffer.position@`  | Read the position of the the r/w pointer.                    |
+| `buffer.position!`  | Write the position of the r/w pointer.                       |
+| `buffer.position@@` | With a buffer variable, get the r/w pointer position.        |
+| `buffer.position!!` | With a buffer variable, set the r/w pointer position.        |
+| `buffer.string@`    | Read a string from the byte buffer.                          |
+| `buffer.string!`    | Write a string to the byte buffer.                           |
+| `buffer.string@@`   | Read a string from the byte buffer variable.                 |
+| `buffer.string!!`   | Write a string to a byte buffer variable.                    |
+| `buffer.i8!!`       | Write an 8-bit integer value to the buffer variable.         |
+| `buffer.i16!!`      | Write a 16-bit integer value to the buffer variable.         |
+| `buffer.i32!!`      | Write a 32-bit integer value to the buffer variable.         |
+| `buffer.i64!!`      | Write a 64-bit integer value to the buffer variable.         |
+| `buffer.i8@@`       | Read an signed 8-bit value from the buffer variable.         |
+| `buffer.i16@@`      | Read a signed 16-bit value from the buffer variable.         |
+| `buffer.i32@@`      | Read a signed 32-bit value from the buffer variable.         |
+| `buffer.i64@@`      | Read a signed 64-bit value from the buffer variable.         |
+| `buffer.u8@@`       | Read an unsigned 8-bit value from the buffer variable.       |
+| `buffer.u16@@`      | Read a unsigned 16-bit value from the buffer variable.       |
+| `buffer.u32@@`      | Read a unsigned 32-bit value from the buffer variable.       |
+| `buffer.u64@@`      | Read a unsigned 64-bit value from the buffer variable.       |
+| `buffer.f32!!`      | Write a 32-bit floating point value to the buffer variable.  |
+| `buffer.f64!!`      | Write a 64-bit floating point value to the buffer variable.  |
+| `buffer.f32@@`      | Read a 32-bit floating point value from the buffer variable. |
+| `buffer.f64@@`      | Read a 64-bit floating point value from the buffer variable. |
