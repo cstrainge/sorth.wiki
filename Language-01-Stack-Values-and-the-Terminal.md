@@ -155,6 +155,7 @@ There are a handful of words that exist only to modify the stack.
 
 #### Examples
 
+
 ##### `dup` -- Take the top value and duplicate it and push both back onto the stack.
 ```
 >> 1 .s
@@ -167,6 +168,7 @@ ok
 ok
 ```
 
+
 ##### `drop` -- Discard the top value from the stack.
 ```
 >> 1 .s
@@ -176,6 +178,7 @@ ok
 >> drop .s
 ok
 ```
+
 
 ##### `swap` -- Take the top two values from the stack, swap them and push them back.
 ```
@@ -190,7 +193,9 @@ ok
 ok
 ```
 
+
 ##### `over` -- Take the top two values and push the second over and under the first.
+
 ```
 >> 1 2 .s
 2
@@ -204,7 +209,9 @@ ok
 ok
 ```
 
+
 ##### `rot` -- Rotate the top 3 values on the stack.
+
 ```
 >> 1 2 3 .s
 3
