@@ -190,4 +190,82 @@ ok
 
 ## Structures
 
+Structures are a custom data object where you get to define your own custom fields and override the default constructor.  You define a structure by giving the structure a name and it's fields their own names.
+
+So, to define a structure named `foo` and fields `a`, `b`, and `c`:
+
+```
+>> # foo a b c ;
+ok
+
+>>
+```
+
+This defines a few words automatically.
+
+| Word       | Description                                 |
+|------------|---------------------------------------------|
+| `foo.new`  | Create a default instance of the structure. |
+| `foo.a`    | Push the index of filed `a` onto the stack. |
+| `foo.b`    | Push the index of filed `b` onto the stack. |
+| `foo.c`    | Push the index of filed `c` onto the stack. |
+
+
+### Structure read and write words.
+
+The words `#@`, `#!`, `#@@`, and `#!!` exist to read and write values to/from the structure.  So to create a new strure and write to field `b` we write:
+
+```
+>> foo.new variable! my_foo
+ok
+
+>> 50 foo.a my_foo #!!
+ok
+
+>> foo.a my_foo #@@ .cr
+50
+ok
+
+>>
+```
+
+> Note that it is under consideration to expand the number of words created to include words that will read and write from fields directly.  `<struct>.<field>@`, `<struct>.<field>@@`, `<struct>.<field>!`, `<struct>.<field>!!` For example to read and write field a using these words:
+
+```
+>> 22 my_foo foo.a!!
+ok
+
+>> my_foo foo.a@@
+22
+ok
+
+>>
+```
+
+There is also a structure creation syntax just like with arrays and hash tables.  So to init all 3 fields in `foo`:
+
+```
+>> #.new foo { a -> 1 , b -> 2 , c -> 3 } variable! my_foo
+ok
+
+>> my_foo @ .cr
+# foo a: 1 b: 2 c: 3 ;
+ok
+
+>>
+```
+
+
+### Structure words
+
+| Word                              | Description                                                |
+|-----------------------------------|------------------------------------------------------------|
+| `#@`                              | Read a field from a structure.                             |
+| `#@@`                             | Read a field from a structure variable.                    |
+| `#!`                              | Write a value to a structure field.                        |
+| `#!!`                             | Write a value to a structure variable's field.             |
+| `<word> #.iterate`                | Given a word call it for each structure member.            |
+| `#.new <name> { <initializers> }` | Create a new instance of a structure with specific values. |
+
+
 ## Byte-Buffers
