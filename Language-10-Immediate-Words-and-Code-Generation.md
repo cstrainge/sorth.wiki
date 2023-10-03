@@ -26,24 +26,24 @@ As always you can refer to the [Standard Library](https://github.com/cstrainge/s
 
 These words directly write the named instruction to the outgoing byte-code stream.
 
-| Word                     | Description                                                  |
-|--------------------------|--------------------------------------------------------------|
-| `op.def_variable`        | Define and allocate a user variable.                         |
-| `op.def_constant`        | Define and allocate a user constant.                         |
-| `op.read_variable`       | Read from a variable index on the stack.                     |
-| `op.write_variable`      | Write to a variable index found on the stack.                |
-| `op.execute`             | Execute a word index or the word named by a string.          |
-| `op.push_constant_value` | Push a value onto the stack.                                 |
-| `op.mark_loop_exit`      | Mark where a loop exit is in the byte-code.                  |
-| `op.unmark_loop_exit`    | Leave the current loop and unmark the exit for it.           |
-| `op.mark_catch`          | Mark a location of a catch block in the byte-code.           |
-| `op.unmark_catch`        | Clear a marked catch block.                                  |
-| `op.jump`                | Jump to a given label.                                       |
-| `op.jump_if_zero`        | Jump to a given label only if the top of the stack is false. |
-| `op.jump_if_not_zero`    | Jump to a given label only if the top of the stack is true.  |
-| `op.jump_loop_start`     | Jump to the beginning of a marked loop.                      |
-| `op.jump_loop_exit`      | Jump to the end of a marked loop.                            |
-| `op.jump_target`         | Mark the target of a regular jump.                           |
+| Argument   | Word                     | Description                                                  |
+|------------|--------------------------|--------------------------------------------------------------|
+| name       | `op.def_variable`        | Define and allocate a user variable.                         |
+| name       | `op.def_constant`        | Define and allocate a user constant.                         |
+|            | `op.read_variable`       | Read from a variable index on the stack.                     |
+|            | `op.write_variable`      | Write to a variable index found on the stack.                |
+| word/index | `op.execute`             | Execute a word index or the word named by a string.          |
+| value      | `op.push_constant_value` | Push a value onto the stack.                                 |
+| label      | `op.mark_loop_exit`      | Mark where a loop exit is in the byte-code.                  |
+|            | `op.unmark_loop_exit`    | Leave the current loop and unmark the exit for it.           |
+| label      | `op.mark_catch`          | Mark a location of a catch block in the byte-code.           |
+|            | `op.unmark_catch`        | Clear a marked catch block.                                  |
+| label      | `op.jump`                | Jump to a given label.                                       |
+| label      | `op.jump_if_zero`        | Jump to a given label only if the top of the stack is false. |
+| label      | `op.jump_if_not_zero`    | Jump to a given label only if the top of the stack is true.  |
+|            | `op.jump_loop_start`     | Jump to the beginning of a marked loop.                      |
+|            | `op.jump_loop_exit`      | Jump to the end of a marked loop.                            |
+| label      | `op.jump_target`         | Mark the target of a regular jump.                           |
 
 
 ## Higher level code generation
