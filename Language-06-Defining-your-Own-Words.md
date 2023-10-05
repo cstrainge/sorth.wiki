@@ -172,7 +172,7 @@ So, using variables, we can capture the incoming stack parameters and rewrite ou
 
     a @  b @  *  result !       ( Multiply the values and store in result. )
 
-    result @  c @  /  result !  ( Read teh result and store the divide back. )
+    result @  c @  /  result !  ( Read the result and store the divide back. )
 
 
     result @  ( Leave the result on the stack for the caller.)

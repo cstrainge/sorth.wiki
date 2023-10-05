@@ -1,5 +1,5 @@
 
-# Extended Terminal Words
+# User Words
 
 These words allow scripts to query the user's environment and adapt itself to the computer it is running on.
 
