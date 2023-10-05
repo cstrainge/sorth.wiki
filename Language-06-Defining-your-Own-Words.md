@@ -105,6 +105,7 @@ ok
 There is a special word, `show_word` that will display what the interpreter knows about the word.  If you were to invoke it for mul-div you would see something like the following.
 
 ```
+>> show_word mul-div
 Word, 353 -> mul-div
 Defined at: mul-div.f:2:3.
      0  execute              111 -> rot
@@ -119,6 +120,9 @@ ok
 `show_word` will even display the byte code of a word if it is a script defined word.  And once our word is loaded we can execute it as normal.
 
 ```
+>> "mul-div.f" include
+ok
+
 >> 1.0 2.0 3.0 mul-div .cr
 0.666667
 ok
