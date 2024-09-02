@@ -67,7 +67,7 @@ If you were instead to ender `20.48` then a floating point value will be pushed 
 
 ### Strings
 
-There are two types of string literal.  A simple string using double quotes, ", as in, "This is a string".
+There are two types of string literal.  A simple string using double quotes, `1`, as in, `"This is a string"`.
 
 ```
 >> "This is a string" .cr
@@ -75,7 +75,7 @@ This is a string
 ok
 ```
 
-There is also a multi-line string, delimited by "* and *".  Whitespace is treated specially inside of multi-line strings.  All whitespace from "* until the first text is stripped.  And following lines, preceding whitespace is also striped up until the first column of found text.  The following literal:
+There is also a multi-line string, delimited by `"*` and `*"`.  Whitespace is treated specially inside of multi-line strings.  All whitespace from "* until the first text is stripped.  And following lines, preceding whitespace is also striped up until the first column of found text.  The following literal:
 
 ```
 "*
