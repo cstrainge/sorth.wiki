@@ -51,16 +51,53 @@ ok
 
 The basic types known to the interpreter are
 
-| Name      | Description                                                     |
-|-----------|-----------------------------------------------------------------|
-| `bool`    | Standard boolean, can be only `true` or `false`.                |
-| `integer` | A 64-bit signed integer value.                                  |
-| `float`   | A 64-bit floating point value.                                  |
-| `string`  | A bit of text surrounded by quotes: "Hello world." is a string. |
+| Name      | Description                                                                                                                            |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `bool`    | Standard boolean, can be only `true` or `false`.                                                                                       |
+| `integer` | A 64-bit signed integer value.                                                                                                         |
+| `float`   | A 64-bit floating point value.                                                                                                         |
+| `string`  | A bit of text surrounded by quotes: "Hello world." is a string.  There are two kinds of string literal.  Explained in a later section. |
+
+
+## Types
 
 Strange Forth is an untyped language.  You do not enter these type-names into your source code.  The constant words `true` and `false` will push those boolean values onto the stack.  While entering the literal `2048` will push an integer onto the stack.
 
 If you were instead to ender `20.48` then a floating point value will be pushed instead.
+
+### Strings
+
+There are two types of string literal.  A simple string using double quotes, ", as in, "This is a string".
+
+```
+>> "This is a string" .cr
+This is a string
+ok
+```
+
+There is also a multi-line string, delimited by "* and *".  Whitespace is treated specially inside of multi-line strings.  All whitespace from "* until the first text is stripped.  And following lines, preceding whitespace is also striped up until the first column of found text.  The following literal:
+
+```
+"*
+    This is some text.
+
+       This is some indented text.
+
+    This is some more text.
+    Plus another line!
+*"
+```
+
+If printed to the console would be displayed as follows with all leading whitespace removed while preserving linefeeds.
+
+```
+This is some text.
+
+   This is some indented text.
+
+This is some more text.
+Plus another line!
+```
 
 
 ## Interacting with the stack
