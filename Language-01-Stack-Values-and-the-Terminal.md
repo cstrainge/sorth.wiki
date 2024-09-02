@@ -67,7 +67,7 @@ If you were instead to ender `20.48` then a floating point value will be pushed 
 
 ### Strings
 
-There are two types of string literal.  A simple string using double quotes, `1`, as in, `"This is a string"`.
+There are two types of string literal.  A simple string using double quotes, `"`, as in, `"This is a string"`.
 
 ```
 >> "This is a string" .cr
