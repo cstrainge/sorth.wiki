@@ -360,7 +360,7 @@ ok
 
 
 ### Structure Base Words
- 50 foo.a my_foo @ #!
+
 | Word                              | Signature                    | Description                                                |
 |-----------------------------------|------------------------------|------------------------------------------------------------|
 | `#@`                              | index structure -- value     | Read a field from a structure.                             |
