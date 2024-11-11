@@ -10,7 +10,10 @@ When you use a boolean, string, or number type.  It's value is copied when pushe
 
 The other supported data types are a bit different.  When you create an instance of one of these you are actually creating a reference to an object in memory.  It is the reference that is copied around instead of the data object itself.  The references are counted, so if a data object is refereed in multiple places, both references point to the same object.  So, if you change a data object in one place it is updated in both.
 
-In fact, the data object is not freed until all references to the object are lost.
+Data objects are not freed until all references to the object are lost.
+
+> [!WARNING]
+> Due to the nature of reference counting, it is possible to create a circular reference to an object.  Making it hard to impossible to free without somehow manually breaking the reference chain.
 
 
 ## Arrays
