@@ -198,49 +198,120 @@ So, to define a structure named `foo` and fields `a`, `b`, and `c`:
 >> # foo a b c ;
 ok
 
+>> foo.new .cr
+# foo
+    a -> 0 ,
+    b -> 0 ,
+    c -> 0
+;
+ok
+
 >>
 ```
 
-This defines a few words automatically.
+You can also define default values for one or more of the fields, for example:
 
-| Word       | Description                                 |
-|------------|---------------------------------------------|
-| `foo.new`  | Create a default instance of the structure. |
-| `foo.a`    | Push the index of filed `a` onto the stack. |
-| `foo.b`    | Push the index of filed `b` onto the stack. |
-| `foo.c`    | Push the index of filed `c` onto the stack. |
+```
+>> # foo a -> 1024 , b -> 2048 , c -> 4096 ;
+ok
+
+>> foo.new .cr
+# foo
+    a -> 1024 ,
+    b -> 2048 ,
+    c -> 4096
+;
+ok
+
+>>
+```
+
+The syntax for this is `field_name` `->` `forth expression` `[,]`.  The comma, (separated by whitespace,) is only needed if there are more fields following and you have given an initializer.  So for example the following is also valid:
+
+```
+>> # foo a b -> 2048 , c ;
+ok
+
+>> foo.new .cr
+# foo
+    a -> 0 ,
+    b -> 2048 ,
+    c -> 0
+;
+ok
+
+>>
+```
+
+When you define a structure helper words get defined for you automatically...
+
+| Word       | Signature        | Description                                 |
+|------------|------------------|---------------------------------------------|
+| `foo.new`  | -- new_structure | Create a default instance of the structure. |
+| `foo.a`    | -- field_index   | Push the index of filed `a` onto the stack. |
+| `foo.b`    | -- field_index   | Push the index of filed `b` onto the stack. |
+| `foo.c`    | -- field_index   | Push the index of filed `c` onto the stack. |
 
 
 ### Structure read and write words.
 
-The words `#@`, `#!`, `#@@`, and `#!!` exist to read and write values to/from the structure.  So to create a new strure and write to field `b` we write:
+The words `#@`, `#!`, `#@@`, and `#!!` exist to read and write values to/from the structure.  So to create a new structure and write to field `b` we write:
 
 ```
 >> foo.new variable! my_foo
 ok
 
->> 50 foo.a my_foo #!!
+>> 50 foo.a my_foo @ #!
 ok
 
->> foo.a my_foo #@@ .cr
+>> foo.a my_foo @ #@ .cr
 50
 ok
 
 >>
 ```
 
-> Note that it is under consideration to expand the number of words created to include words that will read and write from fields directly.  `<struct>.<field>@`, `<struct>.<field>@@`, `<struct>.<field>!`, `<struct>.<field>!!` For example to read and write field a using these words:
+In addition to the previously defined words, there are a set of additional helper words defined for a structure's fields.  For example, for foo.a there is also defined:
+
+| Word       | Signature          |Description                                                         |
+|------------|--------------------|--------------------------------------------------------------------|
+| `foo.a!`   | value structure -- | Write to the field a in the structure at the top of the stack.     |
+| `foo.a@ `  | structure -- value | Read from the field a from the structure at the top of the stack.  |
+| `foo.a!!`  | value var_index -- | Write to the structure in the variable at the top of the stack.    |
+| `foo.a@@`  | var_index -- value | Read from the structure in the variable at the top of the stack.   |
+
+So for example, using the variable read and write words:
 
 ```
+>> foo.new variable! my_foo
+ok
+
 >> 22 my_foo foo.a!!
 ok
 
->> my_foo foo.a@@
+>> my_foo foo.a@@ .cr
 22
 ok
 
 >>
 ```
+
+Which is functionally the same as:
+
+```
+>> foo.new variable! my_foo
+ok
+
+>> 22 my_foo @ foo.a!
+ok
+
+>> my_foo @ foo.a@ .cr
+22
+ok
+
+>>
+```
+
 
 There is also a structure creation syntax just like with arrays and hash tables.  So to init all 3 fields in `foo`:
 
@@ -249,23 +320,55 @@ There is also a structure creation syntax just like with arrays and hash tables.
 ok
 
 >> my_foo @ .cr
-# foo a: 1 b: 2 c: 3 ;
+# foo
+    a -> 1 ,
+    b -> 2 ,
+    c -> 3
+;
 ok
 
 >>
 ```
 
 
-### Structure words
+### Iteration
 
-| Word                              | Description                                                |
-|-----------------------------------|------------------------------------------------------------|
-| `#@`                              | Read a field from a structure.                             |
-| `#@@`                             | Read a field from a structure variable.                    |
-| `#!`                              | Write a value to a structure field.                        |
-| `#!!`                             | Write a value to a structure variable's field.             |
-| `<word> #.iterate`                | Given a word call it for each structure member.            |
-| `#.new <name> { <initializers> }` | Create a new instance of a structure with specific values. |
+You can iterate through the fields of a structure, using #.iterate and a word that you supply.  The
+iterator word should have the signature of `name value -- `.  So for example:
+
+```
+>> #.new foo { a -> 1 , b -> 2 , c -> 3 } variable! my_foo
+ok
+
+>>   1 | : iterator
+     2 |     variable! value
+     3 |     variable! name
+     4 |
+     5 |     name @ value @  "> {}: {}" string.format .cr
+     6 | ;
+ok
+
+>> ` iterator my_foo @ #.iterate
+> a: 1
+> b: 2
+> c: 3
+ok
+
+>>
+
+```
+
+
+### Structure Base Words
+ 50 foo.a my_foo @ #!
+| Word                              | Signature                      | Description                                                |
+|-----------------------------------|--------------------------------|------------------------------------------------------------|
+| `#@`                              | `index structure -- value`     | Read a field from a structure.                             |
+| `#@@`                             | `index structure_var -- value` | Read a field from a structure variable.                    |
+| `#!`                              | `value index structure -- `    | Write a value to a structure field.                        |
+| `#!!`                             | `value index structure_var -- `| Write a value to a structure variable's field.             |
+| `#.iterate`                       | `word_index structure --`      | Given a word call it for each structure member.            |
+| `#.new <name> { <initializers> }` |                                | Create a new instance of a structure with specific values. |
 
 
 ## Byte-Buffers
