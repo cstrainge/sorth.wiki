@@ -65,7 +65,7 @@ As always you can refer to the [Standard Library](https://github.com/cstrainge/s
 
 ## The Example of `if`
 
-For example, the base word if is defined in `std.f` as:
+For example, the base word `if` is defined in `std.f` as:
 
 ```
 : if immediate
@@ -185,7 +185,7 @@ If we use the word `show_bytecode` on the word `testing` we should get something
 
 In the version of the word `if` we examined the `else` clause is not optional.  This is because at this point of the language definition we do not have an `if` construct to optionally compile the `else` if it isn't present.  So what the standard library does is bootstrap the `if` by first defining a simple version of the `if` statement that we examined.  Then it immediately redefines the `if` statement using the first version of the if in order to have optional code paths.
 
-We'll leave examining the second version of the `if` statement as an exercise for the reader.
+We'll leave examining the second version of the `if` statement as an exercise for the reader.  Note the there are no comments in std.f until we define them later with the word `(` because we need to have loops in order to properly implement it.
 
 
 ## Byte-Code words
