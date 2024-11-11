@@ -63,7 +63,7 @@ The basic types known to the interpreter are
 
 Strange Forth is an untyped language.  You do not enter these type-names into your source code.  The constant words `true` and `false` will push those boolean values onto the stack.  While entering the literal `2048` will push an integer onto the stack.
 
-If you were instead to ender `20.48` then a floating point value will be pushed instead.
+If you were instead to enter `20.48` then a floating point value will be pushed instead.
 
 ### Strings
 
@@ -114,6 +114,7 @@ So for example, basic math operation words:
 * `-` -- Subtract
 * `*` -- Multiply
 * `/` -- Divide
+* `%` -- Modulus
 
 All these words take the top two values from the stack perform their operation and push the result back onto the stack when complete.
 
