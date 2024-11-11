@@ -361,14 +361,14 @@ ok
 
 ### Structure Base Words
  50 foo.a my_foo @ #!
-| Word                              | Signature                      | Description                                                |
-|-----------------------------------|--------------------------------|------------------------------------------------------------|
-| `#@`                              | `index structure -- value`     | Read a field from a structure.                             |
-| `#@@`                             | `index structure_var -- value` | Read a field from a structure variable.                    |
-| `#!`                              | `value index structure -- `    | Write a value to a structure field.                        |
-| `#!!`                             | `value index structure_var -- `| Write a value to a structure variable's field.             |
-| `#.iterate`                       | `word_index structure --`      | Given a word call it for each structure member.            |
-| `#.new <name> { <initializers> }` |                                | Create a new instance of a structure with specific values. |
+| Word                              | Signature                    | Description                                                |
+|-----------------------------------|------------------------------|------------------------------------------------------------|
+| `#@`                              | index structure -- value     | Read a field from a structure.                             |
+| `#@@`                             | index structure_var -- value | Read a field from a structure variable.                    |
+| `#!`                              | value index structure --     | Write a value to a structure field.                        |
+| `#!!`                             | value index structure_var -- | Write a value to a structure variable's field.             |
+| `#.iterate`                       | word_index structure --      | Given a word call it for each structure member.            |
+| `#.new <name> { <initializers> }` |                              | Create a new instance of a structure with specific values. |
 
 
 ## Byte-Buffers
