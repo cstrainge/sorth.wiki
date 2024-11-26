@@ -53,6 +53,7 @@ The basic types known to the interpreter are
 
 | Name      | Description                                                                                                                            |
 |-----------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `none`    | Representation of a 'nothing' value.  If a variable is left unassigned, this is the default value.                                     |
 | `bool`    | Standard boolean, can be only `true` or `false`.                                                                                       |
 | `integer` | A 64-bit signed integer value.                                                                                                         |
 | `float`   | A 64-bit floating point value.                                                                                                         |
